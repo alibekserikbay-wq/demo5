@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      background-color: yellow;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 800px;
+      height: 700px;
+      background-color: white;
+      border-radius: 30px;
+    }
+    .matin {
+      display: flex;
+      gap: 30px;
+    }
+    .top {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      gap: 30px;
+    }
+    .input {
+      width: 500px;
+    }
+    .btn {
+      padding: 10px;
+    }
+    .sol {
+      width: 250px;
+      height: 250px;
+      margin-left: 270px;
+      margin-top: 30px;
+      position: relative;
+    }
+    .ar {
+      background-color: orange;
+      height: 70px;
+      width: 300px;
+      margin-top: -50px;
+      z-index: 20;
+      margin-left: 250px;
+      position: absolute;
+    }
+    .name {
+      text-align: center;
+      font-size: 20px;
+      margin: 0;
+    }
+    .area {
+      text-align: center;
+    }
+    .matin {
+      margin-left: 200px;
+      margin-top: 50px;
+    }
+    .btn2 {
+      margin-left: 700px;
+      margin-top: 600px;
+    }
+  </style>
+  <body>
+    <div class="container">
+      <div class="top">
+        <input class="input" type="text" />
+        <button class="btn">search</button>
+      </div>
+      <button class="btn2">view</button>
+      <p></p>
+    </div>
+    <script>
+      const input = document.querySelector(".input");
+      const btn = document.querySelector(".btn");
+      const container = document.querySelector(".container");
+      const btn2 = document.querySelector(".btn2");
+
+      btn2.addEventListener("click", function () {
+        const text = input.value;
+        const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${text}`;
+        const promise2 = fetch(url);
+        const data2 = promise2.json();
+        console.log(data2);
+        const div = document.createElement("div");
+        const text2 = data.meals[0].strInstructions;
+        div.innerHTML = `
+        <p>${text2}</p>`;
+        container.appendChild(div);
+      });
+
+      btn.addEventListener("click", async function () {
+        const text = input.value;
+        const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${text}`;
+        const promise = await fetch(url);
+        const data = await promise.json();
+        console.log(data);
+        const div = document.createElement("div");
+
+        const img = data.meals[0].strMealThumb;
+        const area = data.meals[0].strArea;
+        const name = data.meals[0].strMeal;
+        const str1 = data.meals[0].strMeasure1;
+        const str2 = data.meals[0].strMeasure2;
+        const str3 = data.meals[0].strMeasure3;
+        const str4 = data.meals[0].strMeasure4;
+        const str5 = data.meals[0].strMeasure5;
+        const str6 = data.meals[0].strMeasure6;
+        const str7 = data.meals[0].strMeasure7;
+        const str8 = data.meals[0].strMeasure8;
+        const str9 = data.meals[0].strMeasure9;
+        const str10 = data.meals[0].strMeasure10;
+        const str11 = data.meals[0].strMeasure11;
+
+        const trs1 = data.meals[0].strIngredient1;
+        const trs2 = data.meals[0].strIngredient2;
+        const trs3 = data.meals[0].strIngredient3;
+        const trs4 = data.meals[0].strIngredient4;
+        const trs5 = data.meals[0].strIngredient5;
+        const trs6 = data.meals[0].strIngredient6;
+        const trs7 = data.meals[0].strIngredient7;
+        const trs8 = data.meals[0].strIngredient8;
+        const trs9 = data.meals[0].strIngredient9;
+        const trs10 = data.meals[0].strIngredient10;
+        const trs11 = data.meals[0].strIngredient11;
+
+        div.innerHTML = `
+        <div>
+        <img class = "sol" src="${img}" alt="" />
+        <div class = "ar">
+          <p class = "name">${name}<p>
+          <p class = "area">${area}</p>
+        </div>
+      </div>
+      <div class="matin">
+        <div>
+          <p>${str1}  ${trs1}</p>
+          <p>${str2}  ${trs2}</p>
+          <p>${str3}  ${trs3}</p>
+          <p>${str4}  ${trs4}</p>
+          <p>${str5}  ${trs5}</p>
+          <p>${str6}  ${trs6}</p>
+        </div>
+        <div>
+          <p>${str7}  ${trs7}</p>
+          <p>${str8}  ${trs8}</p>
+          <p>${str9}  ${trs9}</p>
+          <p>${str10}  ${trs10}</p>
+          <p>${str11}  ${trs11}</p>
+        </div>
+      </div>`;
+        container.appendChild(div);
+      });
+    </script>
+  </body>
+</html>
